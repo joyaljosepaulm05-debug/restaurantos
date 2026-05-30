@@ -1,0 +1,32 @@
+# Environments & Local Credentials
+.env
+.env.local
+.env.*.local
+.venv/
+env/
+venv/
+ENV/
+
+# Dependencies
+node_modules/
+/jspm_packages/
+.pnpm-store/
+
+# Build & Output
+.next/
+out/
+build/
+dist/
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# IDEs and System Files
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
