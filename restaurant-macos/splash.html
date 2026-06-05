@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 420px;
+      height: 300px;
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      color: white;
+      border-radius: 16px;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+
+    .icon {
+      font-size: 56px;
+      margin-bottom: 16px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      opacity: 0.75;
+      margin-bottom: 32px;
+    }
+
+    .loader {
+      width: 180px;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 40%;
+      height: 100%;
+      background: white;
+      border-radius: 99px;
+      animation: slide 1.2s ease-in-out infinite;
+    }
+
+    .status {
+      font-size: 11px;
+      opacity: 0.6;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="icon">🍽</div>
+  <div class="title">Restaurant OS</div>
+  <div class="subtitle">Starting services…</div>
+  <div class="loader">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="status" id="status">Initializing…</div>
+
+  <script>
+    const messages = [
+      'Starting backend server…',
+      'Loading database…',
+      'Starting frontend…',
+      'Almost ready…',
+    ];
+    let i = 0;
+    setInterval(() => {
+      document.getElementById('status').textContent = messages[i % messages.length];
+      i++;
+    }, 1800);
+  </script>
+</body>
+</html>

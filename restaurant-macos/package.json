@@ -1,0 +1,92 @@
+{
+  "name": "restaurant-os",
+  "version": "1.0.0",
+  "description": "Multi-branch Restaurant Billing System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "electron-log": "^5.0.0",
+    "fix-path": "^3.0.0"
+  },
+  "build": {
+    "appId": "com.yourname.restaurantos",
+    "productName": "Restaurant OS",
+    "copyright": "Copyright © 2026",
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "Restaurant OS",
+      "iconSize": 100,
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "extraResources": [
+      {
+        "from": "../restaurant_os/dist/django_server",
+        "to": "django-server",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../restaurant-pos/.next/standalone",
+        "to": "nextjs-server",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../restaurant-pos/.next/static",
+        "to": "nextjs-server/.next/static",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../restaurant-pos/public",
+        "to": "nextjs-server/public",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "assets/**/*"
+    ]
+  }
+}
